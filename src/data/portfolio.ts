@@ -268,6 +268,7 @@ export const PORTFOLIO_DATA = {
         { name: 'State-Wise 2W/3W/4W Breakdown', importance: 87 },
         { name: 'Renewable Energy Grid Mix (Solar 60.4%)', importance: 82 },
       ],
+      liveUrl: 'https://1drv.ms/x/c/742d4a0897b7ee7e/IQDYrqr6z9U_SZNXGCTVZG9SAQ9TKNX6SsK3p-EuUQ9uFCo',
       accentColor: 'emerald',
     },
   ] as Project[],

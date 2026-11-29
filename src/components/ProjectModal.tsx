@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { X, Github, ExternalLink } from 'lucide-react';
 import type { Project } from '../data/portfolio';
-import { ExcelWorkbookViewer } from './ExcelWorkbookViewer';
 
 interface ProjectModalProps {
   project: Project;
@@ -17,17 +16,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onClose]);
 
-  const isExcelProject = project.id === 'india-ev-boom-charging-gap';
-
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className={`w-full ${
-          isExcelProject ? 'max-w-5xl' : 'max-w-2xl'
-        } max-h-[90vh] overflow-y-auto rounded-2xl bg-white border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-6`}
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
@@ -65,8 +60,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           ))}
         </div>
-
-        {isExcelProject && <ExcelWorkbookViewer />}
 
         <div className="space-y-4 text-sm">
           <div>
@@ -117,7 +110,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition"
               >
                 <ExternalLink className="w-4 h-4" />
-                Live Demo
+                {project.id === 'india-ev-boom-charging-gap'
+                  ? 'Open Excel Workbook'
+                  : 'Live Demo'}
               </a>
             )}
           </div>

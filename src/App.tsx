@@ -141,7 +141,7 @@ export function App() {
                         >
                           <div className="flex items-center justify-between text-[11px] font-mono">
                             <span>{project.category}</span>
-                            {project.githubUrl && (
+                            {project.githubUrl ? (
                               <a
                                 href={project.githubUrl}
                                 target="_blank"
@@ -152,7 +152,18 @@ export function App() {
                                 GitHub
                                 <ExternalLink className="w-3 h-3" />
                               </a>
-                            )}
+                            ) : project.liveUrl ? (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label={`${project.title} Workbook`}
+                                className="inline-flex items-center gap-1 hover:underline"
+                              >
+                                Excel Workbook
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                            ) : null}
                           </div>
                           <div className="text-xs font-medium opacity-90 truncate">
                             {project.subtitle}
@@ -180,17 +191,26 @@ export function App() {
                       </p>
                     </div>
 
-                    <div className="mt-3">
+                    <div className="mt-3 flex items-center gap-4">
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
                         className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 transition"
                       >
-                        {project.id === 'india-ev-boom-charging-gap'
-                          ? 'View full Excel workbook'
-                          : 'Read more'}
+                        Read more
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-sm font-medium text-emerald-700 hover:text-emerald-800 transition"
+                        >
+                          Open Workbook
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
                     </div>
                   </article>
                 ))}
