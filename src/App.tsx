@@ -186,7 +186,9 @@ export function App() {
                         onClick={() => setSelectedProject(project)}
                         className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 transition"
                       >
-                        Read more
+                        {project.id === 'india-ev-boom-charging-gap'
+                          ? 'View full Excel workbook'
+                          : 'Read more'}
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
