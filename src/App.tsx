@@ -141,16 +141,18 @@ export function App() {
                         >
                           <div className="flex items-center justify-between text-[11px] font-mono">
                             <span>{project.category}</span>
-                            <a
-                              href={project.githubUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              aria-label={`${project.title} GitHub`}
-                              className="inline-flex items-center gap-1 hover:underline"
-                            >
-                              GitHub
-                              <ExternalLink className="w-3 h-3" />
-                            </a>
+                            {project.githubUrl && (
+                              <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label={`${project.title} GitHub`}
+                                className="inline-flex items-center gap-1 hover:underline"
+                              >
+                                GitHub
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                            )}
                           </div>
                           <div className="text-xs font-medium opacity-90 truncate">
                             {project.subtitle}

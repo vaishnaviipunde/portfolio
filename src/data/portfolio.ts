@@ -1,4 +1,9 @@
-export type ProjectCategory = 'All' | 'NLP & GenAI' | 'Full-Stack AI' | 'Security & DevTools';
+export type ProjectCategory =
+  | 'All'
+  | 'NLP & GenAI'
+  | 'Full-Stack AI'
+  | 'Security & DevTools'
+  | 'Data Analytics & Excel';
 
 export interface ProjectMetric {
   label: string;
@@ -22,7 +27,7 @@ export interface Project {
   metrics: ProjectMetric[];
   tags: string[];
   featureBars: FeatureBar[];
-  githubUrl: string;
+  githubUrl?: string;
   liveUrl?: string;
   imageUrl?: string;
   accentColor: 'cyan' | 'emerald' | 'violet' | 'amber';
@@ -237,6 +242,33 @@ export const PORTFOLIO_DATA = {
       githubUrl: 'https://github.com/vaishnavi-punde-sdms-495/Multi-agent-PII-redaction',
       imageUrl: '/images/img4.png',
       accentColor: 'amber',
+    },
+    {
+      id: 'india-ev-boom-charging-gap',
+      title: "India's EV Boom vs Its Charging Gap",
+      subtitle: 'State-Wise EV Adoption, Charging Infrastructure & Renewable Energy Analysis',
+      category: 'Data Analytics & Excel',
+      summary:
+        'An end-to-end Microsoft Excel analytics workbook examining 10.14M+ registered EVs across 36 Indian states/UTs against 29,151 public charging stations and renewable energy capacity (2020–2026).',
+      problem:
+        'While EV sales in India surged from 125,977 (2020) to 2.68M+ (2026), charging infrastructure has grown unevenly—leaving several high-adoption states severely underserved.',
+      approach:
+        'Consolidated multi-sheet state-level datasets (2W/3W/4W/Commercial EVs, fast & slow chargers, 2020–2026 vehicle penetration, and Solar/Wind/Hydro/Bio-Power MW) using Pivot Tables, weighted vs. average penetration formulas, and KPI scorecards.',
+      impact:
+        'Quantified a national average of 348 EVs per charger (8.43% state-average / 10.74% weighted 2026 EV penetration), pinpointed extreme charging gaps in Tripura (4,013 EVs/charger), Bihar (1,295.8), and Assam (1,050.1), and mapped grid readiness led by Solar (60.4% of RE capacity).',
+      metrics: [
+        { label: 'Total EVs', value: '10.14M+' },
+        { label: 'Chargers', value: '29,151' },
+        { label: 'EVs / Charger', value: '348 Avg' },
+      ],
+      tags: ['Microsoft Excel', 'Pivot Tables', 'KPI Dashboards', 'Data Analysis', 'EDA'],
+      featureBars: [
+        { name: 'Charging Gap Ratio (EVs / Charger)', importance: 95 },
+        { name: '2020–2026 EV Penetration Trend', importance: 91 },
+        { name: 'State-Wise 2W/3W/4W Breakdown', importance: 87 },
+        { name: 'Renewable Energy Grid Mix (Solar 60.4%)', importance: 82 },
+      ],
+      accentColor: 'emerald',
     },
   ] as Project[],
 
