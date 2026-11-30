@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { X, Github, ExternalLink } from 'lucide-react';
+import { X, Github, ExternalLink, Download } from 'lucide-react';
 import type { Project } from '../data/portfolio';
 
 interface ProjectModalProps {
@@ -113,6 +113,16 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.id === 'india-ev-boom-charging-gap'
                   ? 'Open Excel Workbook'
                   : 'Live Demo'}
+              </a>
+            )}
+            {project.downloadUrl && (
+              <a
+                href={`${import.meta.env.BASE_URL}${project.downloadUrl.replace(/^\//, '')}`}
+                download
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition"
+              >
+                <Download className="w-4 h-4" />
+                {project.downloadLabel || 'Download File'}
               </a>
             )}
           </div>

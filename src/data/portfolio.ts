@@ -3,7 +3,8 @@ export type ProjectCategory =
   | 'NLP & GenAI'
   | 'Full-Stack AI'
   | 'Security & DevTools'
-  | 'Data Analytics & Excel';
+  | 'Data Analytics & Excel'
+  | 'BI & Power BI';
 
 export interface ProjectMetric {
   label: string;
@@ -29,6 +30,8 @@ export interface Project {
   featureBars: FeatureBar[];
   githubUrl?: string;
   liveUrl?: string;
+  downloadUrl?: string;
+  downloadLabel?: string;
   imageUrl?: string;
   accentColor: 'cyan' | 'emerald' | 'violet' | 'amber';
 }
@@ -270,6 +273,35 @@ export const PORTFOLIO_DATA = {
       ],
       liveUrl: 'https://1drv.ms/x/c/742d4a0897b7ee7e/IQDYrqr6z9U_SZNXGCTVZG9SAQ9TKNX6SsK3p-EuUQ9uFCo',
       accentColor: 'emerald',
+    },
+    {
+      id: 'upi-payment-ops-powerbi',
+      title: 'UPI Payment Operations & Fraud Risk Analytics (Power BI)',
+      subtitle: '3-Page Star Schema Dashboard • 250K+ Transactions • 14 Custom DAX Measures',
+      category: 'BI & Power BI',
+      summary:
+        'Built a 3-page interactive Power BI dashboard analyzing 250K+ UPI transactions (₹327.94M GTV) using a 5-table Star Schema and 14 custom DAX measures. Tracks bank-hour payment failures, isolates fraud risk drivers via AI decomposition trees, and includes a What-If threshold simulator to balance fraud prevention against false positives.',
+      problem:
+        'High-volume UPI payment operations face bank-hour failure spikes and evolving fraud patterns, where overly strict risk thresholds block legitimate transactions.',
+      approach:
+        'Modeled 250K+ UPI transactions (₹327.94M GTV) in a 5-table Star Schema with 14 custom DAX measures, AI decomposition trees to isolate fraud risk drivers, and a What-If parameter threshold simulator.',
+      impact:
+        'Enables operations and risk teams to pinpoint bank-hour failure bottlenecks and tune fraud thresholds by simulating fraud prevention vs. false-positive trade-offs.',
+      metrics: [
+        { label: 'Transactions', value: '250K+' },
+        { label: 'GTV Analyzed', value: '₹327.94M' },
+        { label: 'Data Model', value: '5-Table Star' },
+      ],
+      tags: ['Power BI', 'DAX', 'Star Schema', 'Fraud Analytics', 'What-If Analysis'],
+      featureBars: [
+        { name: '5-Table Star Schema & 14 DAX Measures', importance: 95 },
+        { name: 'Bank-Hour Payment Failure Tracking', importance: 90 },
+        { name: 'AI Decomposition Tree Fraud Drivers', importance: 88 },
+        { name: 'What-If Fraud Threshold Simulator', importance: 92 },
+      ],
+      downloadUrl: 'files/UPI_Payment_Operations_and_Gateway_Health.pbix',
+      downloadLabel: 'Download .PBIX',
+      accentColor: 'cyan',
     },
   ] as Project[],
 

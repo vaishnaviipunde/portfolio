@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Github, Linkedin, Mail, Phone, ArrowRight, ExternalLink } from 'lucide-react';
+import { Github, Linkedin, Mail, Phone, ArrowRight, ExternalLink, Download } from 'lucide-react';
 import { PORTFOLIO_DATA, type Project } from './data/portfolio';
 import { ProjectModal } from './components/ProjectModal';
 import { SkillBadge } from './components/SkillBadge';
@@ -163,6 +163,16 @@ export function App() {
                                 Excel Workbook
                                 <ExternalLink className="w-3 h-3" />
                               </a>
+                            ) : project.downloadUrl ? (
+                              <a
+                                href={`${import.meta.env.BASE_URL}${project.downloadUrl.replace(/^\//, '')}`}
+                                download
+                                aria-label={`Download ${project.title}`}
+                                className="inline-flex items-center gap-1 hover:underline"
+                              >
+                                {project.downloadLabel || 'Download File'}
+                                <Download className="w-3 h-3" />
+                              </a>
                             ) : null}
                           </div>
                           <div className="text-xs font-medium opacity-90 truncate">
@@ -209,6 +219,16 @@ export function App() {
                         >
                           Open Workbook
                           <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      {project.downloadUrl && (
+                        <a
+                          href={`${import.meta.env.BASE_URL}${project.downloadUrl.replace(/^\//, '')}`}
+                          download
+                          className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 transition"
+                        >
+                          {project.downloadLabel || 'Download File'}
+                          <Download className="w-3.5 h-3.5" />
                         </a>
                       )}
                     </div>
