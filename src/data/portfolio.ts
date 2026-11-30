@@ -222,7 +222,7 @@ export const PORTFOLIO_DATA = {
         { name: 'Renewable Energy Grid Mix (Solar 60.4%)', importance: 82 },
       ],
       liveUrl: 'https://1drv.ms/x/c/742d4a0897b7ee7e/IQDYrqr6z9U_SZNXGCTVZG9SAQ9TKNX6SsK3p-EuUQ9uFCo',
-      imageUrl: '/images/ev-dashboard.jpg',
+      imageUrl: '/images/ev-dashboard.png',
       accentColor: 'emerald',
     },
     {
