@@ -7,6 +7,7 @@ import {
   Globe,
   BarChart3,
   FileSpreadsheet,
+  Table,
   Workflow,
   Cpu,
 } from 'lucide-react';
@@ -44,7 +45,9 @@ const LUCIDE_MAP: Record<string, LucideIcon> = {
   WebRTC: Radio,
   'REST API Design': Globe,
   'Microsoft Excel': FileSpreadsheet,
+  'Pivot Tables': Table,
   'Power BI': BarChart3,
+  DAX: BarChart3,
   Claude: Sparkles,
 };
 

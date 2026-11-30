@@ -16,11 +16,14 @@ export interface FeatureBar {
   importance: number; // 0 to 100
 }
 
+export type ProjectFilterTab = 'All' | 'Data & BI' | 'AI & ML';
+
 export interface Project {
   id: string;
   title: string;
   subtitle: string;
   category: Exclude<ProjectCategory, 'All'>;
+  filterGroup: Exclude<ProjectFilterTab, 'All'>;
   summary: string;
   problem: string;
   approach: string;
@@ -64,7 +67,7 @@ export const PORTFOLIO_DATA = {
     name: 'Vaishnavi',
     fullName: 'Vaishnavi Punde',
     brandHandle: 'vaishnavi.ds',
-    role: 'Data Science Graduate & Full-Stack AI Builder',
+    role: 'Data Science Graduate • Data Analyst, Power BI & AI/ML',
     greeting: "Hi, I'm Vaishnavi Punde",
     headline: 'Building end-to-end ML, RAG &',
     headlineAccent: 'real-time AI systems.',
@@ -81,10 +84,10 @@ export const PORTFOLIO_DATA = {
       { label: 'Full-Stack & BI', value: 'FastAPI, React & Power BI', detail: 'Production APIs, dashboards & SQL analytics' },
     ],
     location: 'Pune, India',
-    availability: 'B.Sc. Data Science (9.7 CGPA) • Open to Data Science & AI Roles',
+    availability: 'Open to Data Analyst, Power BI, Python & AI/ML Roles',
     email: 'vaishnavipunde2020@gmail.com',
     phone: '+91-8087674356',
-    resumeUrl: '#contact',
+    resumeUrl: 'resume.pdf',
     socials: {
       github: 'https://github.com/vaishnaviipunde',
       linkedin: 'https://www.linkedin.com/in/vaishnavi-punde',
@@ -93,10 +96,16 @@ export const PORTFOLIO_DATA = {
 
   skillGroups: [
     {
-      title: 'Programming & Data Science',
-      description: 'Core data manipulation, numerical computing, computer vision, and machine learning.',
+      title: 'Data Analysis, BI & Excel',
+      description: 'Interactive BI dashboards, DAX modeling, and spreadsheet analytics.',
+      icon: 'chart',
+      skills: ['Python', 'SQL', 'Power BI', 'DAX', 'Microsoft Excel', 'Pivot Tables', 'Pandas', 'NumPy', 'Matplotlib'],
+    },
+    {
+      title: 'Machine Learning & Vision',
+      description: 'Supervised modeling, feature engineering, and computer vision.',
       icon: 'brain',
-      skills: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'OpenCV', 'SQL'],
+      skills: ['Scikit-learn', 'OpenCV'],
     },
     {
       title: 'AI / LLM Engineering',
@@ -117,12 +126,6 @@ export const PORTFOLIO_DATA = {
       skills: ['PostgreSQL (pgvector)', 'MySQL', 'SQLite'],
     },
     {
-      title: 'Data Analysis & Visualization',
-      description: 'Extracting actionable insights and building interactive business dashboards.',
-      icon: 'chart',
-      skills: ['Microsoft Excel', 'Power BI', 'Matplotlib'],
-    },
-    {
       title: 'Tools & Version Control',
       description: 'Containerized deployment, collaborative workflows, and modern AI dev tooling.',
       icon: 'wrench',
@@ -132,10 +135,42 @@ export const PORTFOLIO_DATA = {
 
   projects: [
     {
+      id: 'upi-payment-ops-powerbi',
+      title: 'UPI Payment Operations & Fraud Risk Analytics (Power BI)',
+      subtitle: '3-Page Star Schema Dashboard • 250K+ Transactions • 14 Custom DAX Measures',
+      category: 'BI & Power BI',
+      filterGroup: 'Data & BI',
+      summary:
+        'Built a 3-page interactive Power BI dashboard analyzing 250K+ UPI transactions (₹327.94M GTV) using a 5-table Star Schema and 14 custom DAX measures. Tracks bank-hour payment failures, isolates fraud risk drivers via AI decomposition trees, and includes a What-If threshold simulator to balance fraud prevention against false positives.',
+      problem:
+        'High-volume UPI payment operations face bank-hour failure spikes and evolving fraud patterns, where overly strict risk thresholds block legitimate transactions.',
+      approach:
+        'Modeled 250K+ UPI transactions (₹327.94M GTV) in a 5-table Star Schema with 14 custom DAX measures, AI decomposition trees to isolate fraud risk drivers, and a What-If parameter threshold simulator.',
+      impact:
+        'Enables operations and risk teams to pinpoint bank-hour failure bottlenecks and tune fraud thresholds by simulating fraud prevention vs. false-positive trade-offs.',
+      metrics: [
+        { label: 'Transactions', value: '250K+' },
+        { label: 'GTV Analyzed', value: '₹327.94M' },
+        { label: 'Data Model', value: '5-Table Star' },
+      ],
+      tags: ['Power BI', 'DAX', 'Star Schema', 'Fraud Analytics', 'What-If Analysis'],
+      featureBars: [
+        { name: '5-Table Star Schema & 14 DAX Measures', importance: 95 },
+        { name: 'Bank-Hour Payment Failure Tracking', importance: 90 },
+        { name: 'AI Decomposition Tree Fraud Drivers', importance: 88 },
+        { name: 'What-If Fraud Threshold Simulator', importance: 92 },
+      ],
+      downloadUrl: 'files/UPI_Payment_Operations_and_Gateway_Health.pbix',
+      downloadLabel: 'Download .PBIX',
+      imageUrl: '/images/upi-powerbi.jpg',
+      accentColor: 'cyan',
+    },
+    {
       id: 'whatsapp-voice-bot-pune-metro',
       title: 'WhatsApp Voice Bot – Pune Metro',
       subtitle: 'Real-Time Bilingual STT → LLM → TTS Pipeline over WebRTC',
       category: 'NLP & GenAI',
+      filterGroup: 'AI & ML',
       summary:
         'A real-time bilingual (Marathi/Hindi/English) WhatsApp voice assistant running a full STT-to-LLM-to-TTS pipeline over WebRTC via Meta’s WhatsApp Calling API.',
       problem:
@@ -161,10 +196,41 @@ export const PORTFOLIO_DATA = {
       accentColor: 'cyan',
     },
     {
+      id: 'india-ev-boom-charging-gap',
+      title: "India's EV Boom vs Its Charging Gap",
+      subtitle: 'State-Wise EV Adoption, Charging Infrastructure & Renewable Energy Analysis',
+      category: 'Data Analytics & Excel',
+      filterGroup: 'Data & BI',
+      summary:
+        'An end-to-end Microsoft Excel analytics workbook examining 10.14M+ registered EVs across 36 Indian states/UTs against 29,151 public charging stations and renewable energy capacity (2020–2026).',
+      problem:
+        'While EV sales in India surged from 125,977 (2020) to 2.68M+ (2026), charging infrastructure has grown unevenly—leaving several high-adoption states severely underserved.',
+      approach:
+        'Consolidated multi-sheet state-level datasets (2W/3W/4W/Commercial EVs, fast & slow chargers, 2020–2026 vehicle penetration, and Solar/Wind/Hydro/Bio-Power MW) using Pivot Tables, weighted vs. average penetration formulas, and KPI scorecards.',
+      impact:
+        'Quantified a national average of 348 EVs per charger (8.43% state-average / 10.74% weighted 2026 EV penetration), pinpointed extreme charging gaps in Tripura (4,013 EVs/charger), Bihar (1,295.8), and Assam (1,050.1), and mapped grid readiness led by Solar (60.4% of RE capacity).',
+      metrics: [
+        { label: 'Total EVs', value: '10.14M+' },
+        { label: 'Chargers', value: '29,151' },
+        { label: 'EVs / Charger', value: '348 Avg' },
+      ],
+      tags: ['Microsoft Excel', 'Pivot Tables', 'KPI Dashboards', 'Data Analysis', 'EDA'],
+      featureBars: [
+        { name: 'Charging Gap Ratio (EVs / Charger)', importance: 95 },
+        { name: '2020–2026 EV Penetration Trend', importance: 91 },
+        { name: 'State-Wise 2W/3W/4W Breakdown', importance: 87 },
+        { name: 'Renewable Energy Grid Mix (Solar 60.4%)', importance: 82 },
+      ],
+      liveUrl: 'https://1drv.ms/x/c/742d4a0897b7ee7e/IQDYrqr6z9U_SZNXGCTVZG9SAQ9TKNX6SsK3p-EuUQ9uFCo',
+      imageUrl: '/images/ev-dashboard.jpg',
+      accentColor: 'emerald',
+    },
+    {
       id: 'midc-pre-compliance-desk',
       title: 'MIDC Pre-Compliance Desk',
       subtitle: 'Full-Stack RAG Platform, OCR & Approval-Probability ML Model',
       category: 'Full-Stack AI',
+      filterGroup: 'AI & ML',
       summary:
         'A full-stack RAG platform that validates investor project documents against MIDC government policies using LangGraph, Gemini 2.0 Flash, and PostgreSQL/pgvector.',
       problem:
@@ -194,6 +260,7 @@ export const PORTFOLIO_DATA = {
       title: 'Society Compliance Copilot',
       subtitle: 'Grounded Bilingual RAG Chatbot for Housing Society Law',
       category: 'NLP & GenAI',
+      filterGroup: 'AI & ML',
       summary:
         'A production RAG chatbot that answers Maharashtra Cooperative Housing Society law questions from a scraped multi-source government document corpus.',
       problem:
@@ -223,6 +290,7 @@ export const PORTFOLIO_DATA = {
       title: 'Multi-Agent PII Redaction System',
       subtitle: 'Automated Multi-Agent Pipeline for Sensitive Data Detection & Redaction',
       category: 'NLP & GenAI',
+      filterGroup: 'AI & ML',
       summary:
         'A multi-agent AI system that detects, classifies, and redacts Personally Identifiable Information (PII) across unstructured text and documents before LLM or analytics processing.',
       problem:
@@ -245,63 +313,6 @@ export const PORTFOLIO_DATA = {
       githubUrl: 'https://github.com/vaishnavi-punde-sdms-495/Multi-agent-PII-redaction',
       imageUrl: '/images/img4.png',
       accentColor: 'amber',
-    },
-    {
-      id: 'india-ev-boom-charging-gap',
-      title: "India's EV Boom vs Its Charging Gap",
-      subtitle: 'State-Wise EV Adoption, Charging Infrastructure & Renewable Energy Analysis',
-      category: 'Data Analytics & Excel',
-      summary:
-        'An end-to-end Microsoft Excel analytics workbook examining 10.14M+ registered EVs across 36 Indian states/UTs against 29,151 public charging stations and renewable energy capacity (2020–2026).',
-      problem:
-        'While EV sales in India surged from 125,977 (2020) to 2.68M+ (2026), charging infrastructure has grown unevenly—leaving several high-adoption states severely underserved.',
-      approach:
-        'Consolidated multi-sheet state-level datasets (2W/3W/4W/Commercial EVs, fast & slow chargers, 2020–2026 vehicle penetration, and Solar/Wind/Hydro/Bio-Power MW) using Pivot Tables, weighted vs. average penetration formulas, and KPI scorecards.',
-      impact:
-        'Quantified a national average of 348 EVs per charger (8.43% state-average / 10.74% weighted 2026 EV penetration), pinpointed extreme charging gaps in Tripura (4,013 EVs/charger), Bihar (1,295.8), and Assam (1,050.1), and mapped grid readiness led by Solar (60.4% of RE capacity).',
-      metrics: [
-        { label: 'Total EVs', value: '10.14M+' },
-        { label: 'Chargers', value: '29,151' },
-        { label: 'EVs / Charger', value: '348 Avg' },
-      ],
-      tags: ['Microsoft Excel', 'Pivot Tables', 'KPI Dashboards', 'Data Analysis', 'EDA'],
-      featureBars: [
-        { name: 'Charging Gap Ratio (EVs / Charger)', importance: 95 },
-        { name: '2020–2026 EV Penetration Trend', importance: 91 },
-        { name: 'State-Wise 2W/3W/4W Breakdown', importance: 87 },
-        { name: 'Renewable Energy Grid Mix (Solar 60.4%)', importance: 82 },
-      ],
-      liveUrl: 'https://1drv.ms/x/c/742d4a0897b7ee7e/IQDYrqr6z9U_SZNXGCTVZG9SAQ9TKNX6SsK3p-EuUQ9uFCo',
-      accentColor: 'emerald',
-    },
-    {
-      id: 'upi-payment-ops-powerbi',
-      title: 'UPI Payment Operations & Fraud Risk Analytics (Power BI)',
-      subtitle: '3-Page Star Schema Dashboard • 250K+ Transactions • 14 Custom DAX Measures',
-      category: 'BI & Power BI',
-      summary:
-        'Built a 3-page interactive Power BI dashboard analyzing 250K+ UPI transactions (₹327.94M GTV) using a 5-table Star Schema and 14 custom DAX measures. Tracks bank-hour payment failures, isolates fraud risk drivers via AI decomposition trees, and includes a What-If threshold simulator to balance fraud prevention against false positives.',
-      problem:
-        'High-volume UPI payment operations face bank-hour failure spikes and evolving fraud patterns, where overly strict risk thresholds block legitimate transactions.',
-      approach:
-        'Modeled 250K+ UPI transactions (₹327.94M GTV) in a 5-table Star Schema with 14 custom DAX measures, AI decomposition trees to isolate fraud risk drivers, and a What-If parameter threshold simulator.',
-      impact:
-        'Enables operations and risk teams to pinpoint bank-hour failure bottlenecks and tune fraud thresholds by simulating fraud prevention vs. false-positive trade-offs.',
-      metrics: [
-        { label: 'Transactions', value: '250K+' },
-        { label: 'GTV Analyzed', value: '₹327.94M' },
-        { label: 'Data Model', value: '5-Table Star' },
-      ],
-      tags: ['Power BI', 'DAX', 'Star Schema', 'Fraud Analytics', 'What-If Analysis'],
-      featureBars: [
-        { name: '5-Table Star Schema & 14 DAX Measures', importance: 95 },
-        { name: 'Bank-Hour Payment Failure Tracking', importance: 90 },
-        { name: 'AI Decomposition Tree Fraud Drivers', importance: 88 },
-        { name: 'What-If Fraud Threshold Simulator', importance: 92 },
-      ],
-      downloadUrl: 'files/UPI_Payment_Operations_and_Gateway_Health.pbix',
-      downloadLabel: 'Download .PBIX',
-      accentColor: 'cyan',
     },
   ] as Project[],
 
